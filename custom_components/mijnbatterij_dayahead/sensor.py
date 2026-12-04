@@ -17,7 +17,9 @@ from .const import (
     CONF_BATTERY_POWER,
     CONF_BUY_PRICE,
     CONF_GRID_POWER,
+    CONF_POWER_UNIT,
     CONF_SELL_PRICE,
+    DEFAULT_POWER_UNIT,
     DOMAIN,
 )
 
@@ -158,7 +160,7 @@ class BatteryPowerEuroSensor(SensorEntity):
         ]
 
         @callback
-        def _handle_change(_event) -> None:
+        def _handle_change(_event) -> 2None:
             self._recalculate()
             self.async_write_ha_state()
 
@@ -168,10 +170,12 @@ class BatteryPowerEuroSensor(SensorEntity):
                 async_track_state_change_event(self.hass, tracked, _handle_change)
             )
 
-    @callback
+@callback
     def _recalculate(self) -> None:
-        bat_power = _float_state(self.hass, self._config.get(CONF_BATTERY_POWER))
-        grid_power = _float_state(self.hass, self._config.get(CONF_GRID_POWER))
+        scale = 0.001 if self._config.get(CONF_POWER_UNIT, DEFAULT_POWER_UNIT) == "w" else 1.0
+
+        bat_power = _float_state(self.hass, self._config.get(CONF_BATTERY_POWER)) * scale
+        grid_power = _float_state(self.hass, self._config.get(CONF_GRID_POWER)) * scale
         buy_price = _float_state(self.hass, self._config.get(CONF_BUY_PRICE))
         sell_price = _float_state(self.hass, self._config.get(CONF_SELL_PRICE))
 
@@ -179,7 +183,6 @@ class BatteryPowerEuroSensor(SensorEntity):
             bat_power, grid_power, buy_price, sell_price
         )
         self._attr_native_value = fin_power if self._mode == "financial" else sav_power
-
 
 class BatteryDailyEuroSensor(SensorEntity):
     """Daily cumulative euro sensor reset at midnight."""
