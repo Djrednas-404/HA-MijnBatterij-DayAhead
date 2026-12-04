@@ -8,7 +8,7 @@ De repository biedt twee manieren om dit te gebruiken:
 
 ## Optie 1: Installatie via HACS en de UI-configurator
 
-1. Voeg `https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead` toe als **Custom repository** in HACS (categorie: *Integration*).
+1. Voeg `[https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead](https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead)` toe als **Custom repository** in HACS (categorie: *Integration*).
 2. Installeer **MijnBatterij.nl Day-Ahead** en herstart Home Assistant.
 3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen** en zoek op **MijnBatterij.nl Day-Ahead**.
 4. Koppel je sensoren voor batterijvermogen, netvermogen, inkoopprijs, verkoopprijs, laadstatus en dagtotalen, en vul je API Bearer-token in.
@@ -19,3 +19,17 @@ De repository biedt twee manieren om dit te gebruiken:
    ```yaml
    homeassistant:
      packages: !include_dir_named packages
+   ```
+2. **Map en bestand plaatsen:** Maak (indien nog niet aanwezig) de map `/config/packages` aan en plaats `packages/mijnbatterij.yaml` daarin.
+3. **Sensoren & eenheden controleren:** Pas in `mijnbatterij.yaml` de sensornamen aan naar jouw eigen batterij-, net-, prijs- en dagsensoren.
+   * *Let op:* De berekening gaat uit van vermogen in **kW** (`+` = laden / netafname, `-` = ontladen / teruglevering).
+4. **API-token toevoegen:** Voeg je token toe aan `/config/secrets.yaml`:
+   ```yaml
+   mijnbatterij_bearer_token: "Bearer JOUW_PERSOONLIJKE_TOKEN"
+   ```
+5. **Home Assistant herstarten:** Herstart Home Assistant (nodig bij een nieuwe package-map, nieuwe `rest_command` en `secrets.yaml`) en controleer de sensoren via **Ontwikkelhulpmiddelen → Statussen**.
+
+## Berekeningslogica
+* **Laden:** Kosten op basis van laadvermogen en actuele inkoopprijs.
+* **Ontladen:** Gesplitst in net-export (tegen verkoopprijs) en eigen verbruik (besparing tegen inkoopprijs).
+* **Integratie & dagwaarden:** De `€/h`-vermogenswaarden worden geïntegreerd tot eurobedragen en dagelijks bijgehouden.
