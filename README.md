@@ -8,7 +8,7 @@ De repository biedt twee manieren om dit te gebruiken:
 
 ## Optie 1: Installatie via HACS en de UI-configurator
 
-1. Voeg `[https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead](https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead)` toe als **Custom repository** in HACS (categorie: *Integration*).
+1. Voeg `[Djrednas-404/HA-MijnBatterij-DayAhead](https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead)` toe als **Custom repository** in HACS (categorie: *Integration*).
 2. Installeer **MijnBatterij.nl Day-Ahead** en herstart Home Assistant.
 3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen** en zoek op **MijnBatterij.nl Day-Ahead**.
 4. Koppel je sensoren voor batterijvermogen, netvermogen, inkoopprijs, verkoopprijs, laadstatus en dagtotalen, en vul je API Bearer-token in.
