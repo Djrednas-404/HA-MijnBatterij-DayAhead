@@ -1,0 +1,118 @@
+# ==============================================================================
+# Home Assistant koppeling voor Mijnbatterij.nl
+# ==============================================================================
+# Vul in de template-sensoren hieronder jouw eigen sensoren in voor:
+# - Batterijvermogen (W of kW: laden = positief, ontladen = negatief)
+# - Netvermogen (W of kW: afname = positief, teruglevering = negatief)
+# - Actuele inkoop- en verkoopprijs (€/kWh)
+# - Dagtotalen voor laden, ontladen, zonopwek, netimport en netexport
+# - Zet jouw API-token in secrets.yaml als: mijnbatterij_bearer_token: "Bearer JOUW_TOKEN"
+# ==============================================================================
+
+template:
+  - sensor:
+      # 1A. Totaal financieel vermogen (besparing eigen huis + net-export handel in €/h)
+      - name: "Batterij Financieel Vermogen"
+        unique_id: mijnbatterij_financial_power
+        unit_of_measurement: "€/h"
+        state: >
+          {% set bat_power = states('sensor.sigen_plant_battery_power') | float(0) %}
+          {% set grid_power = states('sensor.sigen_plant_grid_active_power') | float(0) %}
+          {% set buy_price = states('sensor.electricity_price') | float(0) %}
+          {% set sell_price = states('sensor.electricity_sales_price') | float(0) %}
+          {% if bat_power > 0 %}
+            {{ (-bat_power * buy_price) | round(4) }}
+          {% elif bat_power < 0 %}
+            {% set discharge_kw = -bat_power %}
+            {% set export_kw = (-grid_power) if grid_power < 0 else 0 %}
+            {% set bat_to_grid = [discharge_kw, export_kw] | min %}
+            {% set bat_to_home = discharge_kw - bat_to_grid %}
+            {{ ((bat_to_grid * sell_price) + (bat_to_home * buy_price)) | round(4) }}
+          {% else %}
+            0
+          {% endif %}
+
+      # 1B. Alleen besparing op eigen verbruik bij ontladen (voor batterySavings in €/h)
+      - name: "Batterij Besparing Vermogen"
+        unique_id: mijnbatterij_savings_power
+        unit_of_measurement: "€/h"
+        state: >
+          {% set bat_power = states('sensor.sigen_plant_battery_power') | float(0) %}
+          {% set grid_power = states('sensor.sigen_plant_grid_active_power') | float(0) %}
+          {% set buy_price = states('sensor.electricity_price') | float(0) %}
+          {% if bat_power < 0 %}
+            {% set discharge_kw = -bat_power %}
+            {% set export_kw = (-grid_power) if grid_power < 0 else 0 %}
+            {% set bat_to_grid = [discharge_kw, export_kw] | min %}
+            {% set bat_to_home = discharge_kw - bat_to_grid %}
+            {{ (bat_to_home * buy_price) | round(4) }}
+          {% else %}
+            0
+          {% endif %}
+
+sensor:
+  # 2A. Integraal totaalresultaat (€)
+  - platform: integration
+    source: sensor.batterij_financieel_vermogen
+    name: "Batterij Resultaat Totaal"
+    unique_id: mijnbatterij_result_total_calc
+    unit_time: h
+    method: left
+    round: 4
+
+  # 2B. Integraal eigen besparing (€)
+  - platform: integration
+    source: sensor.batterij_besparing_vermogen
+    name: "Batterij Besparing Totaal"
+    unique_id: mijnbatterij_savings_total_calc
+    unit_time: h
+    method: left
+    round: 4
+
+utility_meter:
+  # 3A. Dagtotaal volledig resultaat (batteryResult)
+  mijnbatterij_resultaat_vandaag:
+    source: sensor.batterij_resultaat_totaal
+    name: "Batterij Resultaat Vandaag"
+    cycle: daily
+    net_consumption: true
+
+  # 3B. Dagtotaal eigen besparing (batterySavings)
+  mijnbatterij_besparing_vandaag:
+    source: sensor.batterij_besparing_totaal
+    name: "Batterij Besparing Vandaag"
+    cycle: daily
+    net_consumption: true
+
+rest_command:
+  mijnbatterij_publish:
+    url: "https://api.mijnbatterij.nl/api/live"
+    method: POST
+    headers:
+      Authorization: !secret mijnbatterij_bearer_token
+      accept: "*/*"
+      Content-Type: "application/json"
+    payload: >
+      {
+        "timestamp": "{{ utcnow().strftime('%Y-%m-%dT%H:%M:%SZ') }}",
+        "test": false,
+        "batteryResult": "{{ states('sensor.batterij_resultaat_vandaag') | float(0) | round(2) }}",
+        "batteryResultTotal": "{{ states('sensor.batterij_resultaat_totaal') | float(0) | round(2) }}",
+        "batterySavings": "{{ states('sensor.batterij_besparing_vandaag') | float(0) | round(2) }}",
+        "batteryCharge": "{{ states('sensor.sigen_plant_battery_state_of_charge') | int(0) }}",
+        "chargedToday": "{{ states('sensor.sigen_plant_daily_battery_charge_energy') | float(0) }}",
+        "dischargedToday": "{{ states('sensor.sigen_plant_daily_battery_discharge_energy') | float(0) }}",
+        "solarKwhGenerated": "{{ states('sensor.sigen_plant_daily_pv_energy') | float(0) }}",
+        "gridImportToday": "{{ states('sensor.sigen_plant_daily_grid_import_energy') | float(0) }}",
+        "gridExportToday": "{{ states('sensor.sigen_plant_daily_grid_export_energy') | float(0) }}",
+        "mode": "day_ahead"
+      }
+
+automation:
+  - id: mijnbatterij_send_live_data
+    alias: "Mijnbatterij.nl - Stuur live data (elke 5 minuten)"
+    trigger:
+      - platform: time_pattern
+        minutes: "/5"
+    action:
+      - service: rest_command.mijnbatterij_publish
