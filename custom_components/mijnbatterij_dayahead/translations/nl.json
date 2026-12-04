@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MijnBatterij.nl Day-Ahead",
+        "description": "Koppel je sensoren en vul je API-token in om de batterijresultaten en besparingen door te sturen naar Mijnbatterij.nl.",
+        "data": {
+          "api_token": "API Bearer Token",
+          "battery_power_entity": "Batterijvermogen (+ laden / - ontladen)",
+          "grid_power_entity": "Netvermogen (+ afname / - teruglevering)",
+          "buy_price_entity": "Inkoopprijs (€/kWh)",
+          "sell_price_entity": "Verkoopprijs (€/kWh)",
+          "battery_soc_entity": "Batterij laadstatus (SoC %)",
+          "charged_today_entity": "Vandaag geladen (kWh)",
+          "discharged_today_entity": "Vandaag ontladen (kWh)",
+          "solar_today_entity": "Zonopwek vandaag (kWh)",
+          "grid_import_today_entity": "Netafname vandaag (kWh)",
+          "grid_export_today_entity": "Teruglevering vandaag (kWh)",
+          "interval_minutes": "Verzendinterval (minuten)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze integratie is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen aanpassen",
+        "description": "Pas gekoppelde sensoren, je API-token of het verzendinterval aan.",
+        "data": {
+          "api_token": "API Bearer Token",
+          "battery_power_entity": "Batterijvermogen (+ laden / - ontladen)",
+          "grid_power_entity": "Netvermogen (+ afname / - teruglevering)",
+          "buy_price_entity": "Inkoopprijs (€/kWh)",
+          "sell_price_entity": "Verkoopprijs (€/kWh)",
+          "battery_soc_entity": "Batterij laadstatus (SoC %)",
+          "charged_today_entity": "Vandaag geladen (kWh)",
+          "discharged_today_entity": "Vandaag ontladen (kWh)",
+          "solar_today_entity": "Zonopwek vandaag (kWh)",
+          "grid_import_today_entity": "Netafname vandaag (kWh)",
+          "grid_export_today_entity": "Teruglevering vandaag (kWh)",
+          "interval_minutes": "Verzendinterval (minuten)"
+        }
+      }
+    }
+  }
+}
