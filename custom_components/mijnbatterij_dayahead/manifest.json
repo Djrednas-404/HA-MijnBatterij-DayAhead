@@ -1,0 +1,11 @@
+{
+  "domain": "mijnbatterij_dayahead",
+  "name": "MijnBatterij.nl Day-Ahead",
+  "codeowners": ["@Djrednas-404"],
+  "config_flow": true,
+  "documentation": "https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/Djrednas-404/HA-MijnBatterij-DayAhead/issues",
+  "version": "0.1.0"
+}
