@@ -6,8 +6,9 @@
         "description": "Koppel je sensoren en vul je API-token in om de batterijresultaten en besparingen door te sturen naar Mijnbatterij.nl.",
         "data": {
           "api_token": "API Bearer Token",
-          "battery_power_entity": "Batterijvermogen (+ laden / - ontladen)",
-          "grid_power_entity": "Netvermogen (+ afname / - teruglevering)",
+          "battery_power_entity": "Totaal batterijvermogen (+ laden / - ontladen)",
+          "grid_power_entity": "Totaal netvermogen (+ afname / - teruglevering)",
+          "power_unit": "Eenheid batterij- en netvermogen",
           "buy_price_entity": "Inkoopprijs (€/kWh)",
           "sell_price_entity": "Verkoopprijs (€/kWh)",
           "battery_soc_entity": "Batterij laadstatus (SoC %)",
@@ -28,11 +29,12 @@
     "step": {
       "init": {
         "title": "Instellingen aanpassen",
-        "description": "Pas gekoppelde sensoren, je API-token of het verzendinterval aan.",
+        "description": "Pas gekoppelde sensoren, de vermogen-eenheid, je API-token of het verzendinterval aan.",
         "data": {
           "api_token": "API Bearer Token",
-          "battery_power_entity": "Batterijvermogen (+ laden / - ontladen)",
-          "grid_power_entity": "Netvermogen (+ afname / - teruglevering)",
+          "battery_power_entity": "Totaal batterijvermogen (+ laden / - ontladen)",
+          "grid_power_entity": "Totaal netvermogen (+ afname / - teruglevering)",
+          "power_unit": "Eenheid batterij- en netvermogen",
           "buy_price_entity": "Inkoopprijs (€/kWh)",
           "sell_price_entity": "Verkoopprijs (€/kWh)",
           "battery_soc_entity": "Batterij laadstatus (SoC %)",
