@@ -6,8 +6,9 @@
         "description": "Select your sensors and enter your API token to send battery results and savings to Mijnbatterij.nl.",
         "data": {
           "api_token": "API Bearer Token",
-          "battery_power_entity": "Battery power (+ charge / - discharge)",
-          "grid_power_entity": "Grid power (+ import / - export)",
+          "battery_power_entity": "Total battery power (+ charge / - discharge)",
+          "grid_power_entity": "Total grid power (+ import / - export)",
+          "power_unit": "Battery and grid power unit",
           "buy_price_entity": "Buy price (€/kWh)",
           "sell_price_entity": "Sell price (€/kWh)",
           "battery_soc_entity": "Battery State of Charge (SoC %)",
@@ -28,11 +29,12 @@
     "step": {
       "init": {
         "title": "Configure options",
-        "description": "Update linked sensors, your API token, or the publish interval.",
+        "description": "Update linked sensors, the power unit, your API token, or the publish interval.",
         "data": {
           "api_token": "API Bearer Token",
-          "battery_power_entity": "Battery power (+ charge / - discharge)",
-          "grid_power_entity": "Grid power (+ import / - export)",
+          "battery_power_entity": "Total battery power (+ charge / - discharge)",
+          "grid_power_entity": "Total grid power (+ import / - export)",
+          "power_unit": "Battery and grid power unit",
           "buy_price_entity": "Buy price (€/kWh)",
           "sell_price_entity": "Sell price (€/kWh)",
           "battery_soc_entity": "Battery State of Charge (SoC %)",
