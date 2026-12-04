@@ -20,9 +20,11 @@ from .const import (
     CONF_GRID_IMPORT_TODAY,
     CONF_GRID_POWER,
     CONF_INTERVAL_MINUTES,
+    CONF_POWER_UNIT,
     CONF_SELL_PRICE,
     CONF_SOLAR_TODAY,
     DEFAULT_INTERVAL_MINUTES,
+    DEFAULT_POWER_UNIT,
     DOMAIN,
 )
 
@@ -50,6 +52,18 @@ def _build_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 default=data.get(CONF_GRID_POWER, ""),
             ): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="sensor", device_class="power")
+            ),
+            vol.Optional(
+                CONF_POWER_UNIT,
+                default=data.get(CONF_POWER_UNIT, DEFAULT_POWER_UNIT),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[
+                        selector.SelectOptionDict(value="kw", label="kW"),
+                        selector.SelectOptionDict(value="w", label="W"),
+                    ],
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
             ),
             vol.Required(
                 CONF_BUY_PRICE,
