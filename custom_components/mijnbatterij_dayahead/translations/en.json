@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MijnBatterij.nl Day-Ahead",
+        "description": "Select your sensors and enter your API token to send battery results and savings to Mijnbatterij.nl.",
+        "data": {
+          "api_token": "API Bearer Token",
+          "battery_power_entity": "Battery power (+ charge / - discharge)",
+          "grid_power_entity": "Grid power (+ import / - export)",
+          "buy_price_entity": "Buy price (€/kWh)",
+          "sell_price_entity": "Sell price (€/kWh)",
+          "battery_soc_entity": "Battery State of Charge (SoC %)",
+          "charged_today_entity": "Charged today (kWh)",
+          "discharged_today_entity": "Discharged today (kWh)",
+          "solar_today_entity": "Solar generated today (kWh)",
+          "grid_import_today_entity": "Grid import today (kWh)",
+          "grid_export_today_entity": "Grid export today (kWh)",
+          "interval_minutes": "Publish interval (minutes)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This integration is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure options",
+        "description": "Update linked sensors, your API token, or the publish interval.",
+        "data": {
+          "api_token": "API Bearer Token",
+          "battery_power_entity": "Battery power (+ charge / - discharge)",
+          "grid_power_entity": "Grid power (+ import / - export)",
+          "buy_price_entity": "Buy price (€/kWh)",
+          "sell_price_entity": "Sell price (€/kWh)",
+          "battery_soc_entity": "Battery State of Charge (SoC %)",
+          "charged_today_entity": "Charged today (kWh)",
+          "discharged_today_entity": "Discharged today (kWh)",
+          "solar_today_entity": "Solar generated today (kWh)",
+          "grid_import_today_entity": "Grid import today (kWh)",
+          "grid_export_today_entity": "Grid export today (kWh)",
+          "interval_minutes": "Publish interval (minutes)"
+        }
+      }
+    }
+  }
+}
