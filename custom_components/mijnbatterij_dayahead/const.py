@@ -4,10 +4,13 @@ DOMAIN = "mijnbatterij_dayahead"
 
 API_URL = "https://api.mijnbatterij.nl/api/live"
 DEFAULT_INTERVAL_MINUTES = 5
+DEFAULT_POWER_UNIT = "kw"
+POWER_UNITS = ("kw", "w")
 
 CONF_API_TOKEN = "api_token"
 CONF_BATTERY_POWER = "battery_power_entity"
 CONF_GRID_POWER = "grid_power_entity"
+CONF_POWER_UNIT = "power_unit"
 CONF_BUY_PRICE = "buy_price_entity"
 CONF_SELL_PRICE = "sell_price_entity"
 CONF_BATTERY_SOC = "battery_soc_entity"
